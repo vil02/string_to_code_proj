@@ -23,6 +23,7 @@ def get_stylua():
 
 
 def _get_source_code_file_extension():
+    """returns the file extension of Lua source code files"""
     return "lua"
 
 
