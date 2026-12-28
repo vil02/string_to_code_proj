@@ -18,12 +18,12 @@ def get_luacheck():
 
 
 def get_stylua():
-    """returns the name of StyLua"""
+    """Returns the name of StyLua."""
     return "stylua"
 
 
 def _get_source_code_file_extension():
-    """returns the file extension of Lua source code files"""
+    """Returns the file extension of Lua source code files."""
     return "lua"
 
 
