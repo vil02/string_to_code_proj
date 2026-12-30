@@ -124,7 +124,9 @@ class PrinterProgram:
             )  # nosec B101
 
     def needed_function_definitions_str_list(
-        self, in_function_to_str, **kwargs
+        self,
+        in_function_to_str: typing.Callable[..., str],
+        **kwargs: object,
     ) -> Strings:
         """
         returns a list of string representations of the definition of

@@ -6,6 +6,7 @@ Provides utilities related to:
 
 import importlib
 import pathlib
+import typing
 
 
 def _remove_prefix(in_str: str, in_prefix: str) -> str:
@@ -39,13 +40,24 @@ def _to_module_name(in_id: str) -> str:
     return _MODULE_PREFIX + in_id
 
 
-_ALL_MODULES_DICT = {
-    _: importlib.import_module("." + _to_module_name(_), "string_to_code")
+class _LanguageModule(typing.Protocol):
+    """Common entry point exposed by the dynamically loaded backends."""
+
+    def proc(self, in_str: str, /, **kwargs: object) -> str:
+        """Generate source text for the given input."""
+        ...
+
+
+_ALL_MODULES_DICT: dict[str, _LanguageModule] = {
+    _: typing.cast(
+        _LanguageModule,
+        importlib.import_module("." + _to_module_name(_), "string_to_code"),
+    )
     for _ in get_target_languages()
 }
 
 
-def proc(in_target_language_id: str, in_str: str, **kwargs) -> str:
+def proc(in_target_language_id: str, in_str: str, **kwargs: object) -> str:
     """
     returns a code in in_target_language_id displaying in_str
     """
