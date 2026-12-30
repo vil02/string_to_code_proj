@@ -6,7 +6,6 @@ Provides utilities related to:
 
 import importlib
 import pathlib
-import typing
 
 
 def _remove_prefix(in_str: str, in_prefix: str) -> str:
