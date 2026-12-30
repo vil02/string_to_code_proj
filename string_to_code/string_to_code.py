@@ -40,19 +40,8 @@ def _to_module_name(in_id: str) -> str:
     return _MODULE_PREFIX + in_id
 
 
-class _LanguageModule(typing.Protocol):
-    """Common entry point exposed by the dynamically loaded backends."""
-
-    def proc(self, in_str: str, /, **kwargs: object) -> str:
-        """Generate source text for the given input."""
-        ...
-
-
-_ALL_MODULES_DICT: dict[str, _LanguageModule] = {
-    _: typing.cast(
-        _LanguageModule,
-        importlib.import_module("." + _to_module_name(_), "string_to_code"),
-    )
+_ALL_MODULES_DICT = {
+    _: importlib.import_module("." + _to_module_name(_), "string_to_code")
     for _ in get_target_languages()
 }
 
@@ -61,4 +50,6 @@ def proc(in_target_language_id: str, in_str: str, **kwargs: object) -> str:
     """
     returns a code in in_target_language_id displaying in_str
     """
-    return _ALL_MODULES_DICT[in_target_language_id].proc(in_str, **kwargs)
+    # The dynamically imported backends all expose a string-producing proc.
+    result: str = _ALL_MODULES_DICT[in_target_language_id].proc(in_str, **kwargs)
+    return result
