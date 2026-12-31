@@ -45,8 +45,10 @@ _ALL_MODULES_DICT = {
 }
 
 
-def proc(in_target_language_id: str, in_str: str, **kwargs) -> str:
+def proc(in_target_language_id: str, in_str: str, **kwargs: object) -> str:
     """
     returns a code in in_target_language_id displaying in_str
     """
-    return _ALL_MODULES_DICT[in_target_language_id].proc(in_str, **kwargs)
+    # The dynamically imported backends all expose a string-producing proc.
+    result: str = _ALL_MODULES_DICT[in_target_language_id].proc(in_str, **kwargs)
+    return result
